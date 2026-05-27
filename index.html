@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Shoplist Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="top-nav" id="top-nav">
+        <div class="nav-container">
+            <span class="nav-brand">ShopManager</span>
+            <div id="category-links" class="category-links">
+                <!-- Categories will be injected here -->
+            </div>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search SKU or description...">
+            </div>
+            <div class="nav-actions">
+                <button id="toggle-view-btn" class="btn-toggle-view">Show Manager</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Online Shoplist</h1>
+
+        <div id="manager-view" class="view-section hidden">
+            <div class="manager-layout">
+                <div class="manager-left">
+                    <section class="add-product-section">
+                        <h2>Add New Product</h2>
+                        <form id="product-form">
+                            <div class="form-group">
+                                <label for="sku">SKU Code:</label>
+                                <input type="text" id="sku" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="description">Description:</label>
+                                <input type="text" id="description" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="stock">Stock on Hand:</label>
+                                <input type="number" id="stock" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="expiration">Expiration Date:</label>
+                                <input type="date" id="expiration">
+                            </div>
+                            <div class="form-group">
+                                <label for="category">Category:</label>
+                                <input type="text" id="category" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="image-url">Product Image URL (Optional):</label>
+                                <input type="url" id="image-url" placeholder="e.g., https://example.com/image.jpg">
+                            </div>
+                            <button type="submit">Add Product</button>
+                        </form>
+                        <div class="bulk-upload-section">
+                            <hr>
+                            <h3>Bulk Import (CSV)</h3>
+                            <div class="form-group">
+                                <label for="csv-upload">Select CSV File:</label>
+                                <input type="file" id="csv-upload" accept=".csv">
+                                <p class="help-text">Expected Format: SKU, Description, Stock, Expiration, Category, Image URL</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+                <div class="manager-right">
+                    <section class="inventory-section">
+                        <h2>Product Inventory</h2>
+                        <div class="manager-actions-bar">
+                            <input type="text" id="manager-search-input" placeholder="Search inventory SKU or name..." class="edit-input" style="flex: 1;">
+                            <select id="manager-category-filter" class="edit-input" style="flex: 0 1 200px;">
+                                <option value="all">All Categories</option>
+                                <!-- Categories will be injected here -->
+                            </select>
+                            <button id="export-excel-btn" class="btn-toggle-view" style="background-color: #27ae60;">Export to Excel</button>
+                            <button id="dashboard-btn" class="btn-toggle-view" style="background-color: #007bff;">Dashboard</button>
+                        </div>
+                        <div class="table-container">
+                            <table id="inventory-table">
+                                <thead>
+                                    <tr>
+                                        <th>SKU</th>
+                                        <th>Description</th>
+                                        <th>Stock</th>
+                                        <th>Category</th>
+                                        <th>Expiration</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-table-body"></tbody>
+                            </table>
+                        </div>
+                        <div id="manager-pagination" class="pagination"></div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <div id="dashboard-view" class="view-section hidden">
+            <h2>Dashboard Summary</h2>
+            <div class="dashboard-container">
+                <div class="dashboard-card">
+                    <h3>Total Products</h3>
+                    <p id="total-products-count">0</p>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Total Categories</h3>
+                    <p id="total-categories-count">0</p>
+                </div>
+                <div class="dashboard-card warning">
+                    <h3>Low Stock (< 10)</h3>
+                    <p id="total-low-stock-count">0</p>
+                </div>
+                <div class="dashboard-card alert">
+                    <h3>Expired Items</h3>
+                    <p id="total-expired-count">0</p>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="categoryChart"></canvas>
+            </div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button id="back-to-manager-btn" class="btn-toggle-view">Back to Inventory</button>
+            </div>
+        </div>
+
+        <div id="shop-view" class="view-section">
+            <div id="product-list">
+                <!-- Products will be displayed here, grouped by category -->
+                <p class="no-products-message">No products added yet. Click "Show Manager" to add your first item!</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 eDC IC. All rights reserved.</p>
+            <p class="footer-tagline">Inventory Management & Precision Tracking</p>
+        </div>
+    </footer>
+
+    <button id="back-to-top" title="Go to top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

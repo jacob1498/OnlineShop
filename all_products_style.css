@@ -1,0 +1,26 @@
+/* all_products_style.css */
+
+/* Specific styles for the All Products page */
+
+.main-nav {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.main-nav a {
+    display: inline-block;
+    background-color: #007bff; /* Blue */
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.main-nav a:hover {
+    background-color: #0056b3;
+}
+
+/* The .product-grid and .product-card styles are largely reused from style.css */
+/* If you need different grid layouts or card appearances for this page,
+   you can override them here or create new classes. */
